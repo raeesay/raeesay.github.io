@@ -68,50 +68,87 @@ function parseEntryBody(type, body) {
   return { type, key, fields };
 }
 
+const ME = /yousaf/i;
+
 function formatAuthors(authorField) {
-  if (!authorField) return '';
-  return authorField
-    .split(/\s+and\s+/)
-    .map((name) => {
-      name = name.trim();
-      if (name.includes(',')) {
-        const [last, first] = name.split(',').map((s) => s.trim());
-        return `${first} ${last}`;
-      }
-      return name;
-    })
-    .join(', ');
+  if (!authorField) return [];
+  return authorField.split(/\s+and\s+/).map((name) => {
+    name = name.trim();
+    if (name.includes(',')) {
+      const [last, first] = name.split(',').map((x) => x.trim());
+      name = `${first} ${last}`;
+    }
+    return name;
+  });
+}
+
+function venueAbbr(f) {
+  const year = f.year || '';
+  let abbr = f.abbr;
+  if (!abbr) {
+    const venue = f.journal || f.booktitle || '';
+    const paren = venue.match(/\(([^)]+)\)/);
+    if (paren) abbr = paren[1];
+    else if (/arxiv/i.test(venue + (f.eprint || ''))) abbr = 'arXiv';
+  }
+  if (!abbr) return year;
+  return year && !abbr.includes(year) ? `${abbr} ${year}` : abbr;
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
 }
 
 function renderEntry(entry) {
   const f = entry.fields;
   const venue = f.journal || f.booktitle || '';
-  const year = f.year || '';
-  const link = f.url || (f.doi ? `https://doi.org/${f.doi}` : '');
-
   const li = document.createElement('li');
 
-  const titleDiv = document.createElement('div');
-  titleDiv.className = 'pub-title';
-  if (link) {
-    const a = document.createElement('a');
-    a.href = link;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = f.title;
-    titleDiv.appendChild(a);
-  } else {
-    titleDiv.textContent = f.title;
+  const abbrDiv = el('div', 'abbr');
+  const abbrText = venueAbbr(f);
+  if (abbrText) abbrDiv.appendChild(el('abbr', null, abbrText));
+  li.appendChild(abbrDiv);
+
+  const body = el('div', 'pub-body');
+  body.appendChild(el('div', 'pub-title', f.title));
+
+  const authors = el('div', 'pub-author');
+  formatAuthors(f.author).forEach((name, i, arr) => {
+    if (i > 0) authors.appendChild(document.createTextNode(i === arr.length - 1 ? ', and ' : ', '));
+    authors.appendChild(ME.test(name) ? el('em', null, name) : document.createTextNode(name));
+  });
+  body.appendChild(authors);
+
+  const periodical = el('div', 'pub-periodical');
+  if (venue) periodical.appendChild(el('em', null, venue));
+  if (f.year) periodical.appendChild(document.createTextNode((venue ? ', ' : '') + f.year));
+  body.appendChild(periodical);
+
+  const linkDefs = [
+    ['Paper', f.url],
+    ['PDF', f.pdf],
+    ['DOI', f.doi && `https://doi.org/${f.doi}`],
+    ['Code', f.code],
+    ['Poster', f.poster],
+    ['Slides', f.slides],
+    ['Website', f.website],
+  ].filter(([, href]) => href);
+  if (linkDefs.length) {
+    const links = el('div', 'pub-links');
+    linkDefs.forEach(([label, href]) => {
+      const a = el('a', null, label);
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      links.appendChild(a);
+    });
+    body.appendChild(links);
   }
 
-  const metaDiv = document.createElement('div');
-  metaDiv.className = 'pub-meta';
-  metaDiv.textContent = [formatAuthors(f.author), [venue, year].filter(Boolean).join(', ')]
-    .filter(Boolean)
-    .join(' · ');
-
-  li.appendChild(titleDiv);
-  li.appendChild(metaDiv);
+  li.appendChild(body);
   return li;
 }
 

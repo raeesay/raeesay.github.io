@@ -18,7 +18,11 @@
 <meta name="twitter:description" content="Doctoral researcher at Helmholtz Munich working on agentic AI in clinical trials and health information systems.">
 <meta name="twitter:image" content="https://raeesay.github.io/yousaf-headshot.jpeg">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Slab:wght@300;400&display=swap">
 <link rel="stylesheet" href="shared.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,16 +47,8 @@
 </head>
 <body>
 
-<div class="page">
-  <aside class="sidebar">
-    <img class="avatar" src="yousaf-headshot.jpeg" alt="Raeesa Yousaf">
-    <h1>Raeesa Yousaf</h1>
-    <p class="tagline">Doctoral Researcher<br>Helmholtz Munich</p>
-    <nav class="side-nav">
-      <a href="#about">About</a>
-      <a href="#publications">Publications</a>
-      <a href="#news">News</a>
-    </nav>
+<header class="navbar">
+  <div class="nav-inner">
     <div class="icon-links">
       <a href="mailto:raeesa.yousaf@helmholtz-munich.de" title="Email" aria-label="Email">
         <svg viewBox="0 0 24 24"><path d="M2 4h20v16H2V4zm2 2v.01L12 13l8-6.99V6H4zm16 2.24-7.4 6.47a1 1 0 0 1-1.2 0L4 8.24V18h16V8.24z"/></svg>
@@ -70,47 +66,70 @@
         <svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.37 4.55a1.32 1.32 0 1 1 0 2.64 1.32 1.32 0 0 1 0-2.64zM6.4 8.86h1.94v10.13H6.4V8.86zm3.58 0h4.06c3.86 0 5.56 2.76 5.56 5.07 0 2.52-1.97 5.06-5.54 5.06H9.98V8.86zm1.94 1.72v6.68h1.96c2.87 0 3.95-2.06 3.95-3.35 0-1.82-1.16-3.33-3.98-3.33h-1.93z"/></svg>
       </a>
     </div>
-  </aside>
+    <div class="nav-right">
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="#about" class="active">about</a>
+        <a href="#publications">publications</a>
+        <a href="#news">news</a>
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </nav>
+    </div>
+  </div>
+</header>
 
-  <main>
+<div class="container" id="top">
 
   <section id="about">
-    <h2>About</h2>
-    <p>
-      Hi! I am Raeesa and am a doctoral researcher at Helmholtz Munich. Currently my research is exploring the use of agentic AI 
-      in clinical trials and the broader landscape of health information systems. 
-      My work focuses on measuring and taxonomizing information distortion in LLM-generated text, to understand and mitigate the risks of misinformation in clinical and health-related contexts.
-    </p>
-    <p>
-      Before joining Helmholtz Munich, I completed my Master’s in Data and Computer Science at Heidelberg University, 
-      where I did my master's thesis on leveraging LLMs for plain language translation of medical information, focussing on readability.
+    <h1 class="post-title">Raeesa Yousaf</h1>
+    <p class="desc">Doctoral Researcher · <a href="https://www.helmholtz-munich.de/" target="_blank" rel="noopener">Helmholtz Munich</a></p>
+
+    <div class="profile">
+      <img src="yousaf-headshot.jpeg" alt="Raeesa Yousaf">
+    </div>
+
+    <div class="bio">
+      <p>
+        Hi! I am Raeesa and am a doctoral researcher at Helmholtz Munich. Currently my research is exploring the use of agentic AI
+        in clinical trials and the broader landscape of health information systems.
+        My work focuses on measuring and taxonomizing information distortion in LLM-generated text, to understand and mitigate the risks of misinformation in clinical and health-related contexts.
       </p>
-    <p>More about my <a href="https://www.slolab.ai/" target="_blank" rel="noopener">lab</a> and what we work on.</p>
+      <p>
+        Before joining Helmholtz Munich, I completed my Master’s in Data and Computer Science at Heidelberg University,
+        where I did my master's thesis on leveraging LLMs for plain language translation of medical information, focussing on readability.
+      </p>
+      <p>More about my <a href="https://www.slolab.ai/" target="_blank" rel="noopener">lab</a> and what we work on.</p>
+    </div>
   </section>
 
-
-
   <section id="publications">
-    <h2>Publications</h2>
-    <ul class="pub-list" id="pub-list">
+    <h2><a href="#publications">publications</a></h2>
+    <ol class="bibliography" id="pub-list">
       <li><span class="placeholder">Loading publications&hellip;</span></li>
-    </ul>
+    </ol>
   </section>
 
   <section id="news">
-    <h2>News</h2>
-    <ul class="news-list" id="news-list">
-      <li><span class="placeholder">Loading news&hellip;</span></li>
-    </ul>
+    <h2><a href="#news">news</a></h2>
+    <table class="news-table">
+      <tbody id="news-list">
+        <tr><td><span class="placeholder">Loading news&hellip;</span></td></tr>
+      </tbody>
+    </table>
   </section>
 
-  </main>
 </div>
 
 <footer>
-  &copy; 2026 Raeesa Yousaf
+  <div class="container">&copy; Copyright 2026 Raeesa Yousaf.</div>
 </footer>
 
+<script src="site.js"></script>
 <script src="publications.js"></script>
 <script src="news.js"></script>
 </body>

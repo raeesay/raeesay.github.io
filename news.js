@@ -1,17 +1,17 @@
 function formatDate(dateStr) {
   const d = new Date(dateStr + 'T00:00:00');
   if (isNaN(d)) return dateStr;
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 function renderItem(item) {
-  const li = document.createElement('li');
+  const li = document.createElement('tr');
 
-  const dateSpan = document.createElement('span');
-  dateSpan.className = 'news-date';
+  const dateSpan = document.createElement('th');
+  dateSpan.scope = 'row';
   dateSpan.textContent = formatDate(item.date);
 
-  const textDiv = document.createElement('div');
+  const textDiv = document.createElement('td');
   if (item.url && item.linkText && item.text.includes(item.linkText)) {
     const [before, after] = item.text.split(item.linkText);
     textDiv.appendChild(document.createTextNode(before));
@@ -46,6 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
       items.forEach((item) => list.appendChild(renderItem(item)));
     })
     .catch(() => {
-      list.innerHTML = '<li><span class="placeholder">Could not load news.json</span></li>';
+      list.innerHTML = '<tr><td><span class="placeholder">Could not load news.json</span></td></tr>';
     });
 });
